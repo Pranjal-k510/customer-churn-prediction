@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">➕ Add Customer</h2>
+
+<div class="card p-4 shadow">
+
+    <div class="row">
+        <div class="col-md-4">
+            <input id="tenure" class="form-control mb-3" placeholder="Tenure (months)">
+        </div>
+
+        <div class="col-md-4">
+            <input id="monthly" class="form-control mb-3" placeholder="Monthly Charges">
+        </div>
+
+        <div class="col-md-4">
+            <input id="total" class="form-control mb-3" placeholder="Total Charges">
+        </div>
+    </div>
+
+    <button class="btn btn-primary w-100" onclick="submitData()">
+        🔮 Predict & Save Customer
+    </button>
+
+    <!-- RESULT BOX -->
+    <div id="resultBox" class="mt-4 p-3 rounded" style="display:none;">
+        <h5>Prediction Result</h5>
+        <p id="result"></p>
+    </div>
+
+</div>
+
+<!-- 📥 BULK UPLOAD -->
+<div class="card p-4 mt-4 shadow">
+    <h4>📥 Upload CSV (Bulk Customers)</h4>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" class="form-control mb-2">
+        <button class="btn btn-success">Upload CSV</button>
+    </form>
+</div>
+
+<!-- DELETE ALL DATA -->
+<button class="btn btn-danger mt-3 w-100" onclick="clearData()">
+    🗑️ Remove Uploaded Data
+</button>
+
+<!-- SCRIPT -->
+<script>
+function submitData() {
+
+    let data = {
+        tenure: document.getElementById("tenure").value,
+        MonthlyCharges: document.getElementById("monthly").value,
+        TotalCharges: document.getElementById("total").value
+    };
+
+    // VALIDATION
+    if (!data.tenure || !data.MonthlyCharges || !data.TotalCharges) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    // STEP 1: PREDICT
+    fetch("/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(pred => {
+
+        // SHOW RESULT
+        document.getElementById("resultBox").style.display = "block";
+
+        document.getElementById("result").innerHTML = `
+            <strong>Churn Prediction:</strong> ${pred.churn} <br>
+            <strong>Probability:</strong> ${pred.probability}% <br>
+            <strong>Risk Level:</strong> ${pred.risk}
+        `;
+
+        // ADD CHURN VALUE
+        data.churn = pred.churn;
+
+        // STEP 2: SAVE
+        return fetch("/add-customer", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+    })
+    .then(res => res.json())
+    .then(msg => {
+        alert("Customer saved successfully ✅");
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Something went wrong ❌");
+    });
+}
+
+// CLEAR DATA
+function clearData() {
+
+    if (!confirm("Are you sure? This will delete all customer data!")) return;
+
+    fetch("/clear-data", {
+        method: "DELETE"
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+</script>
+
+{% endblock %}

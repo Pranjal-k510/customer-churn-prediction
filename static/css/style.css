@@ -1,0 +1,60 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fc;
+    margin: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    padding-left: 10px;
+    color: #ffd700;
+}
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Cards */
+.card-box {
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.card-box:hover {
+    transform: scale(1.05);
+}
+
+/* Colors */
+.blue {
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}
+
+.red {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Customers</h2>
+
+<input id="search" class="form-control mb-3" placeholder="🔍 Search...">
+
+<table class="table table-bordered table-hover">
+<thead>
+<tr>
+<th onclick="sortTable(0)">ID ⬍</th>
+<th onclick="sortTable(1)">Tenure ⬍</th>
+<th onclick="sortTable(2)">Monthly ⬍</th>
+<th onclick="sortTable(3)">Total ⬍</th>
+<th onclick="sortTable(4)">Churn ⬍</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="table"></tbody>
+</table>
+
+<script>
+let customersData = [];
+
+function loadData() {
+    fetch("/customers")
+    .then(res => res.json())
+    .then(data => {
+        customersData = data;
+        display(data);
+    });
+}
+
+function display(data) {
+    let rows = "";
+
+    data.forEach(c => {
+        rows += `
+        <tr>
+            <td>${c.id}</td>
+            <td contenteditable="true">${c.tenure}</td>
+            <td contenteditable="true">${c.MonthlyCharges}</td>
+            <td contenteditable="true">${c.TotalCharges}</td>
+            <td contenteditable="true">${c.churn}</td>
+            <td>
+                <button class="btn btn-sm btn-success" onclick="updateRow(this, ${c.id})">Update</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteRow(${c.id})">Delete</button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("table").innerHTML = rows;
+}
+
+// DELETE
+function deleteRow(id) {
+    fetch(`/delete/${id}`, { method: "DELETE" })
+    .then(() => loadData());
+}
+
+// UPDATE
+function updateRow(btn, id) {
+    let row = btn.parentElement.parentElement;
+    let cells = row.children;
+
+    let data = {
+        tenure: cells[1].innerText,
+        MonthlyCharges: cells[2].innerText,
+        TotalCharges: cells[3].innerText,
+        churn: cells[4].innerText
+    };
+
+    fetch(`/update/${id}`, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(() => alert("Updated!"));
+}
+
+// SEARCH
+document.getElementById("search").addEventListener("keyup", function() {
+    let val = this.value.toLowerCase();
+    let filtered = customersData.filter(c =>
+        JSON.stringify(c).toLowerCase().includes(val)
+    );
+    display(filtered);
+});
+
+// SORT
+function sortTable(n) {
+    let keys = ["id","tenure","MonthlyCharges","TotalCharges","churn"];
+
+    customersData.sort((a, b) => {
+        return a[keys[n]] > b[keys[n]] ? 1 : -1;
+    });
+
+    display(customersData);
+}
+
+// INITIAL LOAD
+loadData();
+</script>
+
+{% endblock %}

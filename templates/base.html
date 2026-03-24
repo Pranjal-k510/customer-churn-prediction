@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Analytics</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="d-flex">
+<style>
+body {
+    font-family: 'Segoe UI', 'Noto Color Emoji', sans-serif;
+}
+</style>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>⚡ ChurnAI</h2>
+
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/add">➕ Add Customer</a>
+        <a href="/customers-page">📋 Customers</a>
+        <a href="/export">📥 Export</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+</body>
+</html>

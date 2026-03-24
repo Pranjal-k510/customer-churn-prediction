@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">&#128202; Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card-box blue">
+            <h5>Total Customers</h5>
+            <h1>{{ total }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-box red">
+            <h5>Churn Rate</h5>
+            <h1>{{ churn_rate }}%</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-box red">
+            <h5>Revenue Loss</h5>
+            <h1>{{ loss }}</h1>
+        </div>
+    </div>
+
+</div>
+
+<!-- CHARTS -->
+<div class="row mt-4">
+
+    <!-- SMALL PIE CHART -->
+    <div class="col-md-6 d-flex justify-content-center">
+        <div style="width:300px; height:300px;">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+    <!-- BAR CHART -->
+    <div class="col-md-6">
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// PIE CHART (SMALL)
+new Chart(document.getElementById("pieChart"), {
+    type: 'doughnut',
+    data: {
+        labels: ["Churn", "No Churn"],
+        datasets: [{
+            data: [{{ churn }}, {{ no_churn }}]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+// BAR CHART
+new Chart(document.getElementById("barChart"), {
+    type: 'bar',
+    data: {
+        labels: ["Churn", "No Churn"],
+        datasets: [{
+            label: "Customers",
+            data: [{{ churn }}, {{ no_churn }}]
+        }]
+    }
+});
+</script>
+
+{% endblock %}

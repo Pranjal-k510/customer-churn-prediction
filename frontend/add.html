@@ -1,0 +1,16 @@
+@app.route('/add-customer', methods=['POST'])
+def add_customer():
+    data = request.json
+
+    conn = get_db()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "INSERT INTO customers (tenure, monthly, total, churn) VALUES (?, ?, ?, ?)",
+        (data['tenure'], data['MonthlyCharges'], data['TotalCharges'], data['churn'])
+    )
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({"message": "Customer added"})

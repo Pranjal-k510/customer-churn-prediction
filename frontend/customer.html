@@ -1,0 +1,21 @@
+@app.route('/customers', methods=['GET'])
+def get_customers():
+    conn = get_db()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM customers")
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    data = []
+    for r in rows:
+        data.append({
+            "id": r[0],
+            "tenure": r[1],
+            "MonthlyCharges": r[2],
+            "TotalCharges": r[3],
+            "churn": r[4]
+        })
+
+    return jsonify(data)
